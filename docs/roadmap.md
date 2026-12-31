@@ -6,7 +6,6 @@
 - [x] Electron + React + TypeScript scaffold
 - [x] Secure IPC boundary
 - [x] MIT license and community docs
-- [x] CI for tests, typecheck and build
 
 ## M1 — Vault client MVP
 

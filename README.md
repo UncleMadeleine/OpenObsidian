@@ -14,7 +14,7 @@ OpenObsidian 的目标是直接读写标准 Obsidian vault，不转换、不锁�
 - 实时预览与基础文件搜索
 - WikiLink、Backlink 等 vault 核心工具
 - 插件 API 类型与兼容性分级文档
-- 单元测试与 CI
+- 单元测试
 
 尚未实现完整 Obsidian API、插件市场、移动端或官方 Sync 协议。
 
