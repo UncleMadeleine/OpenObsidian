@@ -1,0 +1,40 @@
+{
+  "name": "@openobsidian/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist-node/main.js",
+  "scripts": {
+    "dev": "pnpm --filter @openobsidian/vault-core build && concurrently -k \"tsc -p tsconfig.node.json --watch\" \"vite\" \"wait-on http://localhost:5173 dist-node/main.js dist-node/preload.js && cross-env OPENOBSIDIAN_DEV=1 electron .\"",
+    "build": "pnpm --filter @openobsidian/vault-core build && tsc -p tsconfig.node.json && vite build",
+    "start": "electron .",
+    "typecheck": "pnpm --filter @openobsidian/vault-core build && tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.renderer.json --noEmit"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.18.0",
+    "@codemirror/commands": "^6.8.0",
+    "@codemirror/lang-markdown": "^6.3.0",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/search": "^6.5.0",
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.38.0",
+    "@lezer/highlight": "^1.2.0",
+    "@openobsidian/vault-core": "workspace:*",
+    "codemirror": "^6.0.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^38.0.0",
+    "typescript": "^5.8.0",
+    "vite": "^7.0.0",
+    "wait-on": "^8.0.1"
+  }
+}
